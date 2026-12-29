@@ -9,7 +9,5 @@ xgboost>=2.0.0
 # Signal Processing & Counterfactual ECG Feature Auditing
 neurokit2>=0.2.7
 
-# Visualization & Interactive CDSS Prototype
+# Visualization
 matplotlib>=3.7.0
-plotly>=5.18.0
-streamlit>=1.32.0
