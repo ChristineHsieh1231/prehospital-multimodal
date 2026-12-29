@@ -56,7 +56,7 @@ Most multimodal emergency department (ED) deterioration benchmarks rely on hundr
 ## Repository Structure
 
 ```text
-prehospital-multimodal-ecg/
+prehospital-multimodal/
 ├── README.md
 ├── LICENSE
 ├── CITATION.cff
@@ -93,8 +93,8 @@ prehospital-multimodal-ecg/
 ## Installation & Quick Verification
 
 ```bash
-git clone https://github.com/<your-username>/prehospital-multimodal-ecg.git
-cd prehospital-multimodal-ecg
+git clone https://github.com/ChristineHsieh1231/prehospital-multimodal.git
+cd prehospital-multimodal
 
 python3 -m venv .venv
 source .venv/bin/activate

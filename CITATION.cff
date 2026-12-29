@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-3125-5048"
     affiliation: "Independent Researcher, Taipei, Taiwan"
 license: MIT
+repository-code: "https://github.com/ChristineHsieh1231/prehospital-multimodal"
 keywords:
   - pre-hospital triage
   - 12-lead ECG
