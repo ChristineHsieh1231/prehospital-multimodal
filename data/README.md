@@ -19,4 +19,3 @@ Running the scripts in `scripts/` populates the following local (gitignored) art
 - `train_val_df_v3_trauma.pkl`, `test_df_v3_trauma.pkl`, `feature_schema_v3_trauma.json`
 - `saved_models_dual_debiased_v4_3/` (5-fold `v4.3` checkpoints, OOF calibration parameters, stress test, baselines, TCAV, and GCX outputs)
 - `saved_models_ablation_late_concat_v4_3/` (parameter-matched Late Concatenation ablation outputs)
-- `vitals_only_xgb_nonan_v4_3/` (vitals-only XGBoost fallback bundle for the Streamlit CDSS)
