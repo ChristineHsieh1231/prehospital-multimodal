@@ -7,8 +7,10 @@
 
 Official reference implementation for:
 
-> **Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction from 12-Lead ECG and Minimal Triage Vitals: Stress Testing, Informative-Missingness Recalibration, Fusion Ablation, and Multi-Level Explainability**  
-> **Ming-Yen Hsieh** — Independent Researcher, Taipei, Taiwan  
+> **Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction from 12-Lead ECG and Minimal Triage Vitals: Stress Testing, Informative-Missingness Recalibration, Fusion Ablation, and Multi-Level Explainability**
+>
+> **Ming Yen Hsieh** — Independent Researcher
+>
 > ORCID: [0009-0007-3125-5048](https://orcid.org/0009-0007-3125-5048) | Email: hsiehmingyen1231@gmail.com
 
 ---
@@ -176,9 +178,9 @@ If you use this codebase or methodology in your research, please cite:
 ```bibtex
 @article{hsieh2026prehospital,
   title   = {Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction from 12-Lead ECG and Minimal Triage Vitals: Stress Testing, Informative-Missingness Recalibration, Fusion Ablation, and Multi-Level Explainability},
-  author  = {Hsieh, Ming-Yen},
+  author  = {Hsieh, Ming Yen},
   year    = {2026},
-  note    = {Independent Researcher, Taipei, Taiwan. ORCID: 0009-0007-3125-5048}
+  note    = {Independent Researcher. ORCID: 0009-0007-3125-5048}
 }
 ```
 

@@ -4,10 +4,10 @@ type: software
 title: "Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction from 12-Lead ECG and Minimal Triage Vitals (v4.3)"
 authors:
   - family-names: "Hsieh"
-    given-names: "Ming-Yen"
+    given-names: "Ming Yen"
     email: "hsiehmingyen1231@gmail.com"
     orcid: "https://orcid.org/0009-0007-3125-5048"
-    affiliation: "Independent Researcher, Taipei, Taiwan"
+    affiliation: "Independent Researcher"
 license: MIT
 repository-code: "https://github.com/ChristineHsieh1231/prehospital-multimodal"
 keywords:
