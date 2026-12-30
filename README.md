@@ -1,4 +1,4 @@
-# Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction (`v4.3`)
+# PreHosp-ECG: Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction (`v4.3`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--3125--5048-A6CE39.svg)](https://orcid.org/0009-0007-3125-5048)
@@ -8,9 +8,7 @@
 Official reference implementation for:
 
 > **Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction from 12-Lead ECG and Minimal Triage Vitals: Stress Testing, Informative-Missingness Recalibration, Fusion Ablation, and Multi-Level Explainability**
->
 > **Ming Yen Hsieh** — Independent Researcher
->
 > ORCID: [0009-0007-3125-5048](https://orcid.org/0009-0007-3125-5048) | Email: hsiehmingyen1231@gmail.com
 
 ---
@@ -19,7 +17,7 @@ Official reference implementation for:
 
 Most multimodal emergency department (ED) deterioration benchmarks rely on hundreds of hospital-only features (45+ laboratory trends, serial vitals, Emergency Severity Index [ESI] scores, and missingness flags) that are unavailable during ambulance transport and can induce **missing-not-at-random (MNAR) shortcuts**.
 
-**`v4.3`** restricts inputs strictly to **10-second 12-lead ECG waveforms (500 Hz)** and **13 ambulance-available tabular features** (age, NTDS acute trauma flag proxy, seven initial vitals/glucose, and four derived physiological indices), excludes labs, ESI, and binary `*_nan` flags, and blinds sex and ethnicity at inference.
+**`PreHosp-ECG`** (implementation release `v4.3`, denoted `v4.3` in figure panels and script filenames) restricts inputs strictly to **10-second 12-lead ECG waveforms (500 Hz)** and **13 ambulance-available tabular features** (age, NTDS acute trauma flag proxy, seven initial vitals/glucose, and four derived physiological indices), excludes labs, ESI, and binary `*_nan` flags, and blinds sex and ethnicity at inference.
 
 <p align="center">
   <img src="assets/mds_ed_vs_v4_3_ecg_pipeline_en.png" alt="MDS-ED vs v4.3 ECG Pipeline Comparison" width="95%">
@@ -27,9 +25,9 @@ Most multimodal emergency department (ED) deterioration benchmarks rely on hundr
 
 ### Key Highlights
 - **Signal-Preserving ECG Frontend**: Einthoven/Goldberger lead-order verification, embedded zero-phase notch/high-pass/baseline filtering (`GPUZeroPhaseFilter`), frozen self-supervised QRS-gated 1D denoising autoencoder (`QRS-Gated DAE v2`), and a 24-dim physical voltage amplitude side-branch (`log std`, `log p2p`).
-- **Multimodal Architecture (`v4.3`)**: ResNet-SE + Multi-Scale Dilated Convolutions + 2-layer Transformer + Robust Quantile-Attention Pooling, fused with gated Periodic-Linear-ReLU (PLR) tabular embeddings via **4-head Cross-Attention + Bounded Residual FiLM (`0.35 tanh`)**.
+- **Multimodal Architecture (`PreHosp-ECG`)**: ResNet-SE + Multi-Scale Dilated Convolutions + 2-layer Transformer + Robust Quantile-Attention Pooling, fused with gated Periodic-Linear-ReLU (PLR) tabular embeddings via **4-head Cross-Attention + Bounded Residual FiLM (`0.35 tanh`)**.
 - **Anti-Shortcut Training & Probability-Space Calibration**: Patient-level 80/20 split (`subject_id`, zero overlap, `N = 129,057` records / `71,098` patients), 5-fold `StratifiedGroupKFold`, natural-prevalence batching, delayed adversarial/covariance debiasing, OOF logit calibration, probability-space ensembling (`prob_avg_after_fold_cal`), and hard clinical monotonicity projection across 15 deterioration endpoints + an 8-task 24-hour acute composite.
-- **Cross-Architecture Stress Testing & OOF MNAR Recalibration**: Four-model (`XGB_NoNaN`, `XGB_NativeNaN`, parameter-matched `Late Concatenation`, `v4.3`) × three-slice (`R0` Full Test, Complete All-6 Vitals clean subgroup, `R2` Pre-Hospital No-Vitals) audit with single-parameter fixed-temperature OOF intercept recalibration (`Δb_OOF`).
+- **Cross-Architecture Stress Testing & OOF MNAR Recalibration**: Four-model (`XGB_NoNaN`, `XGB_NativeNaN`, parameter-matched `Late Concatenation`, `PreHosp-ECG`) × three-slice (`R0` Full Test, Complete All-6 Vitals clean subgroup, `R2` Pre-Hospital No-Vitals) audit with single-parameter fixed-temperature OOF intercept recalibration (`Δb_OOF`).
 - **Triangulated Explainability**: 5-fold dual-layer TCAV (limb-artifact invariance, orthogonalized `SI ⊥ HR` shock decoupling, relative bradycardia, and elderly DNR/DNI ceiling bias) and population-level generative counterfactual ECG auditing (GCX, `N = 140` cardiac arrests).
 
 <p align="center">
@@ -43,15 +41,15 @@ Most multimodal emergency department (ED) deterioration benchmarks rely on hundr
 | **Slice 1: Full Test (`R0`)** | `XGB_NoNaN` | 0.7900 | 0.1615 | 0.368% | 0.7887 | +3.84 | 358 |
 | | `XGB_NativeNaN` | 0.7926 | 0.1603 | 0.377% | 0.7905 | +3.75 | 369 |
 | | `Late Concatenation` | **0.8413** | 0.2234 | 0.572% | 0.8269 | **+7.70** | 438 |
-| | **`v4.3` (Proposed)** | 0.8406 | **0.2241** | **0.427%** | **0.8283** | +7.66 | 502 |
+| | **`PreHosp-ECG` (Proposed)** | 0.8406 | **0.2241** | **0.427%** | **0.8283** | +7.66 | 502 |
 | **Slice 2: Complete All-6 Vitals (`n = 14,400`)** | `XGB_NoNaN` | 0.7813 | 0.1646 | 0.486% | 0.8030 | +4.66 | 5 |
 | | `XGB_NativeNaN` | 0.7822 | 0.1634 | 0.448% | 0.8048 | +4.61 | 3 |
 | | `Late Concatenation` | **0.8232** | 0.1800 | 0.687% | 0.8120 | **+7.08** | 145 |
-| | **`v4.3` (Proposed)** | 0.8211 | **0.1815** | **0.538%** | **0.8132** | +7.03 | 175 |
+| | **`PreHosp-ECG` (Proposed)** | 0.8211 | **0.1815** | **0.538%** | **0.8132** | +7.03 | 175 |
 | **Slice 3: Pre-Hospital No-Vitals (`R2`)** | `XGB_NoNaN` | 0.7210 | 0.1043 | 0.945% | 0.7102 | +0.35 | 2,003 |
 | | `XGB_NativeNaN` | 0.7245 | 0.1045 | 0.917% | 0.7139 | +0.32 | 2,007 |
 | | `Late Concat` (OOF Recal) | 0.8216 | **0.1858** | 0.381% | 0.8029 | **+5.67** | 628 |
-| | **`v4.3` (OOF Recal)** | **0.8220** | **0.1858** | **0.349%** | **0.8038** | +5.62 | **575** |
+| | **`PreHosp-ECG` (OOF Recal)** | **0.8220** | **0.1858** | **0.349%** | **0.8038** | +5.62 | **575** |
 
 ---
 

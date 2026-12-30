@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark protocol, please cite it using the metadata below."
 type: software
-title: "Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction from 12-Lead ECG and Minimal Triage Vitals (v4.3)"
+title: "PreHosp-ECG: Anti-Shortcut Multimodal Pre-Hospital Deterioration Prediction from 12-Lead ECG and Minimal Triage Vitals (release v4.3)"
 authors:
   - family-names: "Hsieh"
     given-names: "Ming Yen"
